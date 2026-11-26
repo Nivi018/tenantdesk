@@ -8,9 +8,9 @@ Proyecto de portafolio ejecutable en local. Incluye un modo demo sin credenciale
 
 ## Video de demostración
 
-[![Ver el recorrido de TenantDesk: tablero, roles y Stripe Sandbox](demo/portada.png)](https://github.com/Nivi018/tenantdesk/raw/refs/heads/main/demo/tenantdesk-demo.mp4)
+[![Ver el recorrido de TenantDesk: tablero, roles y Stripe Sandbox](demo/portada.png)](https://github.com/Nivi018/tenantdesk/releases/download/v1.0.0/tenantdesk-demo.mp4)
 
-**[Ver o descargar el video (MP4 · 2 min)](https://github.com/Nivi018/tenantdesk/raw/refs/heads/main/demo/tenantdesk-demo.mp4)** · [Subtítulos en español](demo/tenantdesk-demo.es.srt) · [26 capturas](demo/capturas) · [Capítulos y galería local](demo/README.md)
+**[Descargar el video (MP4 · 2 min)](https://github.com/Nivi018/tenantdesk/releases/download/v1.0.0/tenantdesk-demo.mp4)** · [Release v1.0.0](https://github.com/Nivi018/tenantdesk/releases/tag/v1.0.0) · [26 capturas](demo/capturas) · [Capítulos y galería local](demo/README.md)
 
 Una grabación del flujo real en Chrome, editada con HyperFrames y narrada en español: alta de empresa, tablero, invitaciones, permisos y contratación y cancelación en Stripe Sandbox.
 

@@ -1,6 +1,7 @@
 # Demostración de TenantDesk
 
-- **Video principal:** [Ver o descargar el MP4](https://github.com/Nivi018/tenantdesk/raw/refs/heads/main/demo/tenantdesk-demo.mp4).
+- **Video principal:** [Descargar el MP4](https://github.com/Nivi018/tenantdesk/releases/download/v1.0.0/tenantdesk-demo.mp4).
+- **Paquete de portafolio:** [Release v1.0.0](https://github.com/Nivi018/tenantdesk/releases/tag/v1.0.0) con el video, los subtítulos y el ZIP de capturas.
 - **Subtítulos en español:** [SRT](tenantdesk-demo.es.srt).
 - **Capturas de las vistas:** [26 PNG](capturas/), ordenados por el recorrido.
 - **Galería local:** clona el repositorio y abre `demo/index.html` en Chrome para ver el video y las capturas desde un solo lugar.
