@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TenantDesk · Demo de portafolio</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #211d2f; background: #f6f4fb; }
+    body { max-width: 1080px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.08; margin: .3em 0; }
+    p { max-width: 65ch; }
+    header, section { background: #fff; border: 1px solid #e4dcef; padding: clamp(16px, 4vw, 32px); border-radius: 18px; margin-bottom: 18px; }
+    .tag { color: #5735a9; font-weight: 700; font-size: 13px; letter-spacing: .07em; text-transform: uppercase; }
+    video { display: block; width: 100%; border-radius: 10px; background: #161022; }
+    a { color: #5034a5; }
+    :focus-visible { outline: 3px solid #8b5bfc; outline-offset: 4px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 14px; list-style: none; padding: 0; }
+    .gallery a { display: block; padding: 10px; border: 1px solid #e4dcef; border-radius: 10px; }
+    .gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; background: #f6f4fb; border-radius: 5px; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="tag">Demostración de portafolio</span>
+    <h1>TenantDesk</h1>
+    <p>Un recorrido del producto para gestionar equipos, tareas y suscripciones por empresa. Todo lo que se muestra usa datos ficticios y Stripe en modo prueba.</p>
+  </header>
+  <section>
+    <h2>Video principal</h2>
+    <video controls preload="metadata" playsinline poster="portada.png" aria-label="Recorrido narrado de TenantDesk">
+      <source src="tenantdesk-demo.mp4" type="video/mp4">
+      <track kind="captions" srclang="es" label="Español" src="tenantdesk-demo.es.vtt">
+    </video>
+    <p><a href="tenantdesk-demo.mp4">Abrir MP4</a> · <a href="tenantdesk-demo.es.srt">Subtítulos SRT</a></p>
+  </section>
+  <section>
+    <h2>Capturas de las vistas</h2>
+    <p>Selecciona una captura para verla a página completa.</p>
+    <ol class="gallery" id="gallery"></ol>
+  </section>
+  <script>
+    const captures = [
+      ["inicio-de-sesion", "Inicio de sesión"], ["registro-de-empresa", "Registro de empresa"],
+      ["verificacion-pendiente", "Verificación pendiente"], ["correo-verificado", "Correo verificado"],
+      ["panel-administrador", "Panel de administrador"], ["plan-activo", "Plan demo activo"],
+      ["tablero-de-tareas", "Tablero de tareas"], ["edicion-de-tarea", "Edición de tarea"],
+      ["tablero-filtrado", "Tablero filtrado"], ["tareas-archivadas", "Tareas archivadas"],
+      ["invitacion-generada", "Invitación generada"], ["aceptar-invitacion", "Aceptar invitación"],
+      ["panel-miembro", "Panel de miembro"], ["gestion-de-acceso", "Gestión de acceso"],
+      ["cuenta-y-empresas", "Cuenta y empresas"], ["segunda-empresa-aislada", "Segunda empresa aislada"],
+      ["ajustes-e-historial", "Ajustes e historial"], ["plan-cancelado-y-solo-lectura", "Plan cancelado y solo lectura"],
+      ["solicitud-de-recuperacion", "Solicitud de recuperación"], ["cambio-de-contrasena", "Cambio de contraseña"],
+      ["contrasena-actualizada", "Contraseña actualizada"], ["stripe-checkout-sandbox", "Checkout de Stripe en Sandbox"],
+      ["stripe-plan-activo-y-factura", "Plan activo y factura"], ["stripe-portal", "Portal de Stripe"],
+      ["stripe-confirmar-cancelacion", "Confirmar cancelación"], ["stripe-plan-cancelado", "Plan cancelado en Stripe"],
+    ];
+    const gallery = document.getElementById("gallery");
+    captures.forEach(([slug, caption], index) => {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      const image = document.createElement("img");
+      link.href = `capturas/${String(index + 1).padStart(2, "0")}-${slug}.png`;
+      image.src = link.href;
+      image.alt = "";
+      image.loading = "lazy";
+      link.append(image, caption);
+      li.append(link);
+      gallery.append(li);
+    });
+  </script>
+</body>
+</html>

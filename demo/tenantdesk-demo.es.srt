@@ -1,0 +1,79 @@
+1
+00:00:00,250 --> 00:00:05,595
+TenantDesk organiza el trabajo de un equipo sin mezclar los datos entre
+
+2
+00:00:05,595 --> 00:00:11,091
+empresas. Creamos un espacio y verificamos el correo de su administrador.
+
+3
+00:00:14,542 --> 00:00:20,990
+Activamos el plan en modo demo, sin tarjeta ni cobros. El equipo puede crear
+
+4
+00:00:20,990 --> 00:00:25,911
+tareas, asignar responsables y fijar prioridades y fechas.
+
+5
+00:00:27,167 --> 00:00:32,946
+Aquí editamos una tarea, buscamos las de alta prioridad y archivamos la que
+
+6
+00:00:32,946 --> 00:00:38,571
+ya no necesitamos. El archivo permite restaurarla sin perder información.
+
+7
+00:00:39,833 --> 00:00:45,274
+La administradora genera una invitación de un solo uso. El nuevo miembro
+
+8
+00:00:45,274 --> 00:00:51,092
+confirma su cuenta y ve el tablero, pero no puede gestionar la facturación ni
+
+9
+00:00:51,092 --> 00:00:51,999
+los accesos.
+
+10
+00:00:53,250 --> 00:00:58,955
+La misma cuenta puede crear otro espacio independiente. Los cambios de acceso
+
+11
+00:00:58,955 --> 00:01:03,918
+quedan en el historial de cada empresa, no en una lista compartida.
+
+12
+00:01:05,208 --> 00:01:10,415
+Al cancelar el plan, las tareas siguen visibles en solo lectura. Para
+
+13
+00:01:10,415 --> 00:01:16,225
+recuperar la cuenta, el enlace de correo permite definir una nueva contraseña
+
+14
+00:01:16,225 --> 00:01:18,715
+y cerrar las sesiones anteriores.
+
+15
+00:01:20,000 --> 00:01:26,307
+Ahora usamos el entorno de prueba de Stripe. El administrador abre Checkout y
+
+16
+00:01:26,307 --> 00:01:32,287
+usa una tarjeta de prueba. Stripe confirma el pago y TenantDesk activa el
+
+17
+00:01:32,287 --> 00:01:32,696
+plan.
+
+18
+00:01:43,875 --> 00:01:49,883
+En el portal alojado se puede cancelar la suscripción. Al volver, TenantDesk
+
+19
+00:01:49,883 --> 00:01:55,575
+muestra el estado cancelado, y las tareas permanecen disponibles en solo
+
+20
+00:01:55,575 --> 00:01:56,207
+lectura.

@@ -6,6 +6,14 @@
 
 Proyecto de portafolio ejecutable en local. Incluye un modo demo sin credenciales externas y una integración opcional con **Stripe Sandbox**. No procesa cobros reales ni está desplegado públicamente.
 
+## Video de demostración
+
+[![Ver el recorrido de TenantDesk: tablero, roles y Stripe Sandbox](demo/portada.png)](https://github.com/Nivi018/tenantdesk/raw/refs/heads/main/demo/tenantdesk-demo.mp4)
+
+**[Ver o descargar el video (MP4 · 2 min)](https://github.com/Nivi018/tenantdesk/raw/refs/heads/main/demo/tenantdesk-demo.mp4)** · [Subtítulos en español](demo/tenantdesk-demo.es.srt) · [26 capturas](demo/capturas) · [Capítulos y galería local](demo/README.md)
+
+Una grabación del flujo real en Chrome, editada con HyperFrames y narrada en español: alta de empresa, tablero, invitaciones, permisos y contratación y cancelación en Stripe Sandbox.
+
 ## Inicio local
 
 Requisitos: **Node.js 22.13+ (rama 22)**, npm y Docker con Compose. En Windows usa Docker Desktop.
