@@ -1,0 +1,56 @@
+name: tenantdesk-production
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Configura POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?Configura POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  migrate:
+    profiles: ["maintenance"]
+    build:
+      context: .
+      target: build
+    working_dir: /app/server
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Configura la URL interna con host db}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["node", "../node_modules/drizzle-kit/bin.cjs", "migrate"]
+  app:
+    build:
+      context: .
+    env_file:
+      - .env.production
+    environment:
+      TRUST_TENANTDESK_PROXY: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  proxy:
+    image: caddy:2.10.2-alpine
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Configura el dominio público}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+volumes:
+  data:
+  certificates:
+  caddy_config:

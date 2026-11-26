@@ -1,0 +1,48 @@
+{
+  "name": "tenantdesk",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server",
+    "packages/domain"
+  ],
+  "engines": {
+    "node": ">=22.13.0 <23"
+  },
+  "packageManager": "npm@11.6.4",
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.28.1"
+    }
+  },
+  "scripts": {
+    "local": "node scripts/local.mjs",
+    "dev": "concurrently --kill-others-on-fail --names api,web \"npm run dev -w @tenantdesk/server\" \"npm run dev -w @tenantdesk/client\"",
+    "build": "npm run build -w @tenantdesk/server && npm run build -w @tenantdesk/client",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint .",
+    "test": "tsx --test server/test/*.test.ts",
+    "test:mvp": "npm run test:mvp -w @tenantdesk/server",
+    "test:browser": "npm run build && npm run test:mvp -w @tenantdesk/server -- --browser",
+    "test:stripe": "npm run test:stripe -w @tenantdesk/server",
+    "test:stripe-sandbox": "npm run test:stripe-sandbox -w @tenantdesk/server",
+    "start": "npm run start -w @tenantdesk/server",
+    "env:init": "node scripts/init-env.mjs",
+    "db:generate": "npm run db:generate -w @tenantdesk/server",
+    "db:backup": "node scripts/database-backup.mjs backup",
+    "db:restore-check": "node scripts/database-backup.mjs verify",
+    "db:migrate": "npm run db:migrate -w @tenantdesk/server"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.19.15",
+    "concurrently": "10.0.7",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "playwright-core": "1.65.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

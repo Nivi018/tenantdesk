@@ -1,0 +1,1 @@
+ALTER TABLE "companies" ADD COLUMN "stripe_cancel_scheduled" boolean DEFAULT false NOT NULL;

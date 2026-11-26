@@ -1,0 +1,26 @@
+name: tenantdesk
+services:
+  mail:
+    image: axllent/mailpit:v1.28.1
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    environment:
+      MP_MAX_MESSAGES: "300"
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tenantdesk}
+      POSTGRES_DB: ${POSTGRES_DB:-tenantdesk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecuta npm run env:init}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  postgres_data:
